@@ -33,7 +33,7 @@ Assume we have a table of employee information, which includes salary informatio
 
 
 ```python
-# Your code here
+"""SELECT names,salaries FROM employees ORDER BY salaries DESC LIMIT 5;"""
 ```
 
 ## Question 2
@@ -66,7 +66,11 @@ Write an SQL query that shows the top 3 authors who sold the most total books.
 
 
 ```python
-# Your code here
+"""SELECT a.author_name,SUM(b.copies_sold) as total_books_sold
+ FROM authors a
+JOIN a.book_name = b.book_name
+GROUP BY a.author_name
+ORDER BY total_books_sold DESC LIMIT 3; """
 ```
 
 ## Question 3
@@ -77,7 +81,11 @@ Assume you have two tables, `customers` and `orders`. Write a SQL query to selec
 
 
 ```python
-# Your code here
+"""SELECT c.customer_name,COUNT(o.order_id) AS num_of_orders 
+FROM customers c
+JOIN orders o ON o.order_id=c.customer_id 
+GROUP BY customer_name 
+HAVING num_of_orders >2;"""
 ```
 
 ## Question 4
@@ -105,7 +113,11 @@ Sort your result in descending order of employees per department; if two or more
 
 
 ```python
-# Your code here
+"""SELECT d.name,COUNT(e.id) AS num_of_employees
+ FROM department d
+ JOIN employee e ON d.dept_id=e.dept_id 
+ GROUP BY department_name
+ ORDER BY num_of_employees DESC;"""
 ```
 
 ## Summary
